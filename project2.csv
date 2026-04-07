@@ -1,0 +1,6 @@
+customer_name,total_spending,total_orders,last_order,customer_segment
+Karan Mehta,10000,3,07-05-2023,Low Value
+Neha Gupta,32000,4,03-05-2023,Low Value
+Amit Sharma,154000,5,01-05-2023,High Value
+Rahul Singh,82000,4,15-04-2023,Medium Value
+Priya Verma,55500,4,10-04-2023,Medium Value

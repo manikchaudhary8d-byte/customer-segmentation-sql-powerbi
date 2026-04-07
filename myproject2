@@ -1,0 +1,56 @@
+CREATE TABLE sales_data (
+    Customer_Name TEXT,
+    Order_ID TEXT,
+    Order_Date DATE,
+    Sales_Amount NUMERIC
+);
+
+INSERT INTO sales_data (Customer_Name, Order_ID, Order_Date, Sales_Amount) VALUES
+('Amit Sharma','ORD001','2023-01-05',12000),
+('Priya Verma','ORD002','2023-01-10',8500),
+('Rahul Singh','ORD003','2023-01-12',15000),
+('Amit Sharma','ORD004','2023-02-01',22000),
+('Neha Gupta','ORD005','2023-02-03',5000),
+('Priya Verma','ORD006','2023-02-10',12000),
+('Rahul Singh','ORD007','2023-02-15',18000),
+('Amit Sharma','ORD008','2023-03-01',30000),
+('Neha Gupta','ORD009','2023-03-05',7000),
+('Karan Mehta','ORD010','2023-03-07',2500),
+('Priya Verma','ORD011','2023-03-10',20000),
+('Rahul Singh','ORD012','2023-03-15',22000),
+('Amit Sharma','ORD013','2023-04-01',40000),
+('Neha Gupta','ORD014','2023-04-03',9000),
+('Karan Mehta','ORD015','2023-04-07',3500),
+('Priya Verma','ORD016','2023-04-10',15000),
+('Rahul Singh','ORD017','2023-04-15',27000),
+('Amit Sharma','ORD018','2023-05-01',50000),
+('Neha Gupta','ORD019','2023-05-03',11000),
+('Karan Mehta','ORD020','2023-05-07',4000);
+
+SELECT * FROM sales_data
+
+SELECT 
+    Customer_Name,
+    SUM(Sales_Amount) AS Total_Spending,
+    COUNT(Order_ID) AS Total_Orders,
+    MAX(Order_Date) AS Last_Order
+FROM sales_data
+GROUP BY Customer_Name;
+
+SELECT *,
+CASE 
+    WHEN Total_Spending > 100000 THEN 'High Value'
+    WHEN Total_Spending BETWEEN 50000 AND 100000 THEN 'Medium Value'
+    ELSE 'Low Value'
+END AS Customer_Segment
+FROM (
+    SELECT 
+        Customer_Name,
+        SUM(Sales_Amount) AS Total_Spending,
+        COUNT(Order_ID) AS Total_Orders,
+        MAX(Order_Date) AS Last_Order
+    FROM sales_data
+    GROUP BY Customer_Name
+) t;
+
+
